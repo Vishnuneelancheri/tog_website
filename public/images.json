@@ -1,0 +1,47 @@
+{
+  "brand": {
+    "logo": "/images/brand/logo.png",
+    "hero": "/images/brand/hero-portrait.jpg",
+    "aboutStudio": "/images/brand/about-studio.jpg",
+    "photographer": "/images/brand/photographer.jpg",
+    "captureEditorial": "/images/brand/capture-editorial.jpg"
+  },
+  "services": {
+    "Pre-Production": "https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=800&q=80",
+    "Production": "https://images.unsplash.com/photo-1635360381874-edd74cbd57f3?auto=format&fit=crop&w=800&q=80",
+    "Post-Production": "https://images.unsplash.com/photo-1744686959591-eaaec00c999c?auto=format&fit=crop&w=800&q=80",
+    "Digital Marketing": "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=800&q=80",
+    "Brand Development": "https://images.unsplash.com/photo-1559136555-9303baea8ebd?auto=format&fit=crop&w=800&q=80",
+    "Web Development": "https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?auto=format&fit=crop&w=800&q=80",
+    "Mobile App Development": "https://images.unsplash.com/photo-1555774698-0b77e0d5fac6?auto=format&fit=crop&w=800&q=80",
+    "Consulting Services": "https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&fit=crop&w=800&q=80"
+  },
+  "videoTypes": {
+    "01": "https://images.unsplash.com/photo-1681137063068-081072cf04b4?auto=format&fit=crop&w=500&q=80",
+    "02": "https://images.unsplash.com/photo-1683089906941-3dc61665e7d4?auto=format&fit=crop&w=500&q=80",
+    "03": "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=500&q=80",
+    "04": "https://images.unsplash.com/photo-1560472354-b33ff0c44a43?auto=format&fit=crop&w=500&q=80",
+    "05": "https://images.unsplash.com/photo-1559136555-9303baea8ebd?auto=format&fit=crop&w=500&q=80",
+    "06": "https://images.unsplash.com/photo-1629197305385-9dd1089bcac9?auto=format&fit=crop&w=500&q=80",
+    "07": "https://images.unsplash.com/photo-1563807893646-b6598a2b6fdc?auto=format&fit=crop&w=500&q=80",
+    "08": "https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=500&q=80",
+    "09": "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=500&q=80",
+    "10": "https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?auto=format&fit=crop&w=500&q=80",
+    "11": "https://images.unsplash.com/photo-1490507278117-59a4ccd0165f?auto=format&fit=crop&w=500&q=80",
+    "12": "https://images.unsplash.com/photo-1469334031218-e382a71b716b?auto=format&fit=crop&w=500&q=80",
+    "13": "https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=500&q=80",
+    "14": "https://images.unsplash.com/photo-1635360381874-edd74cbd57f3?auto=format&fit=crop&w=500&q=80",
+    "15": "https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&fit=crop&w=500&q=80"
+  },
+  "projects": {
+    "1": "https://images.unsplash.com/photo-1683089906941-3dc61665e7d4?auto=format&fit=crop&w=800&q=80",
+    "2": "https://images.unsplash.com/photo-1490507278117-59a4ccd0165f?auto=format&fit=crop&w=800&q=80",
+    "3": "https://images.unsplash.com/photo-1563807893646-b6598a2b6fdc?auto=format&fit=crop&w=800&q=80",
+    "4": "https://images.unsplash.com/photo-1629197305385-9dd1089bcac9?auto=format&fit=crop&w=800&q=80",
+    "5": "https://images.unsplash.com/photo-1560472354-b33ff0c44a43?auto=format&fit=crop&w=800&q=80",
+    "6": "https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=800&q=80",
+    "7": "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=800&q=80",
+    "8": "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=800&q=80",
+    "9": "https://images.unsplash.com/photo-1469334031218-e382a71b716b?auto=format&fit=crop&w=800&q=80"
+  }
+}

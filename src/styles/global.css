@@ -1,0 +1,189 @@
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Rubik', sans-serif;
+  background: #150f0f;
+  color: #f3efe9;
+  overflow-x: hidden;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+::selection {
+  background: #542929;
+  color: #f3efe9;
+}
+
+@keyframes tog-marquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.tog-hide-scrollbar {
+  scrollbar-width: none;
+}
+.tog-hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Universal card hover lift + glow, used across project/service/testimonial/team/video-type/process cards */
+.tog-card-hover {
+  transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.4s ease, border-color 0.4s ease;
+  will-change: transform;
+}
+.tog-card-hover:hover {
+  transform: translateY(-10px) !important;
+  box-shadow: 0 28px 56px rgba(0, 0, 0, 0.38);
+  border-color: rgba(176, 122, 122, 0.55) !important;
+}
+
+.tog-card-hover-light {
+  transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.4s ease, border-color 0.4s ease;
+  will-change: transform;
+}
+.tog-card-hover-light:hover {
+  transform: translateY(-10px) !important;
+  box-shadow: 0 24px 48px rgba(21, 15, 15, 0.16);
+  border-color: rgba(84, 41, 41, 0.35) !important;
+}
+
+/* Image inside a hover card zooms subtly */
+.tog-img-zoom {
+  transition: transform 0.6s ease;
+}
+.tog-card-hover:hover .tog-img-zoom,
+.tog-card-hover-light:hover .tog-img-zoom {
+  transform: scale(1.08);
+}
+
+/* Process card grid + accent hover */
+.tog-process-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+@media (max-width: 900px) {
+  .tog-process-grid {
+    grid-template-columns: 1fr;
+  }
+}
+.tog-process-card {
+  position: relative;
+  transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.4s ease, border-color 0.4s ease;
+}
+.tog-process-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 24px 48px rgba(21, 15, 15, 0.14);
+  border-color: rgba(84, 41, 41, 0.4) !important;
+}
+.tog-process-card:hover .tog-process-badge {
+  background: #542929;
+  color: #f3efe9;
+  transform: scale(1.08);
+}
+.tog-process-badge {
+  transition: transform 0.4s ease, background 0.4s ease, color 0.4s ease;
+}
+
+/* Nav link / button micro-lift */
+.tog-btn-hover {
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.tog-btn-hover:hover {
+  transform: translateY(-3px);
+}
+
+/* Responsive nav: hamburger toggle hidden by default, links row shown */
+.tog-nav-toggle {
+  display: none;
+}
+@media (max-width: 860px) {
+  .tog-nav-toggle {
+    display: block;
+  }
+  .tog-nav-links {
+    display: none !important;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 22px !important;
+    background: rgba(21, 15, 15, 0.98);
+    padding: 24px clamp(20px, 5vw, 32px) 28px;
+    border-bottom: 1px solid rgba(243, 239, 233, 0.12);
+  }
+  .tog-nav-links.tog-nav-open {
+    display: flex !important;
+  }
+  .tog-nav-book-btn {
+    width: 100%;
+    text-align: center;
+  }
+}
+
+/* Service card (Services page): image + text side-by-side on desktop,
+   explicitly stacks to a single column on mobile/tablet so nothing
+   gets cramped or overflows. */
+.tog-service-row {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 40px;
+}
+@media (max-width: 760px) {
+  .tog-service-row {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    padding: 22px !important;
+  }
+  .tog-service-row img {
+    height: 180px !important;
+  }
+}
+
+img {
+  max-width: 100%;
+}
+
+/* Two-column content splits (text/image, info/form) that should explicitly
+   stack to one column on mobile instead of relying on auto-fit alone. */
+.tog-split-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+@media (max-width: 760px) {
+  .tog-split-grid {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+/* Testimonial cards: capped width for the 3-across desktop row, but on
+   mobile they should stack full-width to match every other stacked
+   section card instead of sitting narrower in the middle of the screen. */
+.tog-testimonial-card {
+  width: 100%;
+  max-width: 340px;
+}
+@media (max-width: 640px) {
+  .tog-testimonial-card {
+    max-width: 100% !important;
+  }
+}
+
