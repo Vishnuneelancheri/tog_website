@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import Reveal from '../components/Reveal.jsx';
+import AboutGlassImage from '../components/AboutGlassImage.jsx';
 import { OutlineButton } from '../components/Buttons.jsx';
 import TestimonialCard from '../components/TestimonialCard.jsx';
 import { COLORS } from '../styles/tokens.js';
@@ -63,13 +64,7 @@ export default function AboutPage({ goContact }) {
                 same level of passion, creativity, and attention to detail that has made us industry leaders.
               </p>
             </div>
-            <div className="tog-about-glass-image">
-              <img
-                src={images.brand.aboutStudio}
-                alt="Creative team working"
-                style={{ height: 400 }}
-              />
-            </div>
+            <AboutGlassImage src={images.brand.aboutStudio} height={400} />
           </div>
 
           <div

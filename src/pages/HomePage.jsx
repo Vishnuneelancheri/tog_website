@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import Reveal from '../components/Reveal.jsx';
+import AboutGlassImage from '../components/AboutGlassImage.jsx';
 import { PrimaryButton, OutlineButton, CarouselArrow } from '../components/Buttons.jsx';
 import TestimonialCard from '../components/TestimonialCard.jsx';
 import { COLORS } from '../styles/tokens.js';
@@ -360,7 +361,7 @@ export default function HomePage({ goProjects, goServices, goAbout, goContact, s
           {videoTypes.map((vt) => (
             <Reveal
               key={vt.n}
-              className="tog-card-hover"
+              className="tog-card-hover tog-glass-sweep"
               style={{
                 flex: '0 0 280px',
                 height: 320,
@@ -485,13 +486,7 @@ export default function HomePage({ goProjects, goServices, goAbout, goContact, s
               Learn More About Us
             </OutlineButton>
           </Reveal>
-          <div className="tog-about-glass-image">
-            <img
-              src={images.brand.aboutStudio}
-              alt="Creative team working"
-              style={{ height: 420 }}
-            />
-          </div>
+          <AboutGlassImage src={images.brand.aboutStudio} height={420} />
         </div>
       </div>
 

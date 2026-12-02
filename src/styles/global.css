@@ -130,9 +130,12 @@ a {
   transform: translateY(-3px);
 }
 
-.tog-about-glass-image {
+.tog-glass-sweep {
   position: relative;
   overflow: hidden;
+}
+
+.tog-about-glass-image {
   border-radius: 4px;
 }
 
@@ -143,15 +146,17 @@ a {
 }
 
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .tog-about-glass-image::after {
+  .tog-glass-sweep::after {
+    --glass-clearance: 280px;
     content: '';
     position: absolute;
+    z-index: 1;
     top: 50%;
-    left: -240px;
-    width: 30px;
+    left: calc(0px - var(--glass-clearance));
+    width: 100px;
     height: 150%;
     transform: translate(-50%, -50%) rotate(45deg);
-    background: linear-gradient(90deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.32), rgba(255, 255, 255, 0.12));
+    background: linear-gradient(90deg, rgba(255, 255, 255, 0.10), rgba(255, 255, 255, 0.10), rgba(255, 255, 255, 0.18));
     border-inline: 1px solid rgba(255, 255, 255, 0.35);
     backdrop-filter: blur(3px);
     box-shadow: 0 0 12px rgba(255, 255, 255, 0.25);
@@ -159,8 +164,8 @@ a {
     transition: left 0.8s ease-in-out;
   }
 
-  .tog-about-glass-image:hover::after {
-    left: calc(100% + 240px);
+  .tog-glass-sweep:hover::after {
+    left: calc(100% + var(--glass-clearance));
   }
 }
 
