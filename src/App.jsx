@@ -24,8 +24,8 @@ export default function App() {
   const goContact = () => goto('contact');
 
   return (
-    <div style={{ fontFamily: "'Rubik', sans-serif", background: COLORS.bg, color: COLORS.cream, overflowX: 'hidden', minHeight: '100vh' }}>
-      <Nav goHome={goHome} goProjects={goProjects} goAbout={goAbout} goServices={goServices} goContact={goContact} />
+    <div style={{ fontFamily: "'Rubik', sans-serif", background: COLORS.bg, color: COLORS.cream, overflowX: 'clip', minHeight: '100vh' }}>
+      <Nav isHome={page === 'home'} goHome={goHome} goProjects={goProjects} goAbout={goAbout} goServices={goServices} goContact={goContact} />
 
       {page === 'home' && (
         <HomePage goProjects={goProjects} goServices={goServices} goAbout={goAbout} goContact={goContact} showreelUrl={config.showreelUrl} />

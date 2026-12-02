@@ -3,23 +3,18 @@ import { COLORS } from '../styles/tokens.js';
 import { useSiteImages } from '../hooks/useSiteImages.js';
 
 function NavLink({ children, onClick }) {
-  const [hover, setHover] = useState(false);
   return (
     <button
+      className="tog-nav-glass-button"
       onClick={onClick}
-      onMouseEnter={() => setHover(true)}
-      onMouseLeave={() => setHover(false)}
       style={{
-        background: 'none',
-        border: 'none',
         cursor: 'pointer',
         fontFamily: "'Poppins', sans-serif",
         fontSize: 13,
         fontWeight: 500,
         letterSpacing: '0.08em',
         textTransform: 'uppercase',
-        color: hover ? COLORS.roseLight : COLORS.cream,
-        transition: 'color 0.2s ease',
+        color: COLORS.cream,
       }}
     >
       {children}
@@ -27,7 +22,7 @@ function NavLink({ children, onClick }) {
   );
 }
 
-export default function Nav({ goHome, goProjects, goAbout, goServices, goContact }) {
+export default function Nav({ isHome, goHome, goProjects, goAbout, goServices, goContact }) {
   const images = useSiteImages();
   const [menuOpen, setMenuOpen] = useState(false);
 
@@ -40,13 +35,18 @@ export default function Nav({ goHome, goProjects, goAbout, goServices, goContact
     <nav
       style={{
         position: 'fixed',
-        top: 0,
+        top: isHome ? 20 : 0,
         left: 0,
         right: 0,
         zIndex: 100,
-        background: 'rgba(21,15,15,0.92)',
-        backdropFilter: 'blur(14px)',
-        borderBottom: '1px solid rgba(243,239,233,0.12)',
+        background: isHome
+          ? 'linear-gradient(180deg, rgba(94, 86, 88, 0.58), rgba(49, 43, 46, 0.46))'
+          : 'rgba(21,15,15,0.92)',
+        backdropFilter: isHome ? 'blur(16px) saturate(130%)' : 'blur(14px)',
+        borderBottom: isHome
+          ? '1px solid rgba(255, 250, 245, 0.28)'
+          : '1px solid rgba(243,239,233,0.12)',
+        boxShadow: isHome ? 'inset 0 1px 0 rgba(255, 250, 245, 0.16)' : undefined,
       }}
     >
       <div
@@ -90,7 +90,7 @@ export default function Nav({ goHome, goProjects, goAbout, goServices, goContact
           <span style={{ display: 'block', width: 22, height: 2, background: COLORS.cream, transition: 'transform 0.2s ease', transform: menuOpen ? 'translateY(-7px) rotate(-45deg)' : 'none' }} />
         </button>
 
-        <div className={`tog-nav-links${menuOpen ? ' tog-nav-open' : ''}`} style={{ display: 'flex', alignItems: 'center', gap: 36 }}>
+        <div className={`tog-nav-links${menuOpen ? ' tog-nav-open' : ''}`} style={{ display: 'flex', alignItems: 'center', gap: 20 }}>
           <NavLink onClick={handleNav(goHome)}>Home</NavLink>
           <NavLink onClick={handleNav(goProjects)}>Projects</NavLink>
           <NavLink onClick={handleNav(goAbout)}>About</NavLink>
@@ -98,7 +98,7 @@ export default function Nav({ goHome, goProjects, goAbout, goServices, goContact
           <NavLink onClick={handleNav(goContact)}>Contact</NavLink>
           <button
             onClick={handleNav(goContact)}
-            className="tog-nav-book-btn"
+            className="tog-nav-book-btn tog-nav-glass-button"
             style={{
               fontFamily: "'Poppins', sans-serif",
               fontSize: 12,
@@ -106,14 +106,10 @@ export default function Nav({ goHome, goProjects, goAbout, goServices, goContact
               letterSpacing: '0.1em',
               textTransform: 'uppercase',
               color: COLORS.cream,
-              background: 'transparent',
-              border: `1px solid ${COLORS.wine}`,
-              borderRadius: 2,
+              '--nav-button-border': COLORS.wine,
               padding: '11px 22px',
               cursor: 'pointer',
             }}
-            onMouseEnter={(e) => (e.currentTarget.style.background = COLORS.wine)}
-            onMouseLeave={(e) => (e.currentTarget.style.background = 'transparent')}
           >
             Book a Shoot
           </button>

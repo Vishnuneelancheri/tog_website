@@ -63,11 +63,13 @@ export default function AboutPage({ goContact }) {
                 same level of passion, creativity, and attention to detail that has made us industry leaders.
               </p>
             </div>
-            <img
-              src={images.brand.aboutStudio}
-              alt="Creative team working"
-              style={{ width: '100%', height: 400, objectFit: 'cover', borderRadius: 4 }}
-            />
+            <div className="tog-about-glass-image">
+              <img
+                src={images.brand.aboutStudio}
+                alt="Creative team working"
+                style={{ height: 400 }}
+              />
+            </div>
           </div>
 
           <div

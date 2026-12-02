@@ -8,13 +8,13 @@ import { useSiteImages, DEFAULT_IMAGES } from '../hooks/useSiteImages.js';
 
 export default function HomePage({ goProjects, goServices, goAbout, goContact, showreelUrl }) {
   const images = useSiteImages();
+  const stackRef = useRef(null);
   const sectionRef = useRef(null);
   const stickyRef = useRef(null);
   const titleRef = useRef(null);
   const videoWrapRef = useRef(null);
   const rowRef = useRef(null);
   const thumbRef = useRef(null);
-  const rafRef = useRef(null);
 
   const [testimonialIndex, setTestimonialIndex] = useState(0);
   const nextTestimonial = () => setTestimonialIndex((i) => (i + 1) % testimonials.length);
@@ -24,55 +24,76 @@ export default function HomePage({ goProjects, goServices, goAbout, goContact, s
     return { ...testimonials[idx], featured: i === 1 ? 'rgba(84,41,41,0.4)' : 'rgba(243,239,233,0.04)' };
   });
 
+  useEffect(() => {
+    const observer = new ResizeObserver((entries) => {
+      for (const { target } of entries) {
+        target.style.setProperty('--panel-height', `${target.offsetHeight}px`);
+      }
+    });
+    for (const panel of stackRef.current.children) {
+      observer.observe(panel, { box: 'border-box' });
+    }
+    return () => observer.disconnect();
+  }, []);
+
   const showreelId = extractYouTubeId(showreelUrl) || 'K_ffJVoX2ig';
   const showreelSrc = `https://www.youtube-nocookie.com/embed/${showreelId}?autoplay=1&mute=1&loop=1&playlist=${showreelId}&controls=0&showinfo=0&modestbranding=1&rel=0&playsinline=1&iv_load_policy=3&enablejsapi=1`;
 
-  const updateShowreel = useCallback(() => {
-    try {
-      const sectionEl = sectionRef.current;
-      const stickyEl = stickyRef.current;
-      const titleEl = titleRef.current;
-      const videoWrapEl = videoWrapRef.current;
-      if (sectionEl && titleEl && videoWrapEl) {
-        const rect = sectionEl.getBoundingClientRect();
-        const vh = window.innerHeight;
-        const total = rect.height - vh;
-        const scrolled = -rect.top;
-        let p = total > 0 ? scrolled / total : 0;
-        p = Math.max(0, Math.min(1, p));
+  useEffect(() => {
+    const section = sectionRef.current;
+    const sticky = stickyRef.current;
+    const title = titleRef.current;
+    const video = videoWrapRef.current;
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let frame = null;
+    let previousTime;
 
-        if (stickyEl) {
-          if (rect.top > 0) {
-            stickyEl.style.position = 'absolute';
-            stickyEl.style.top = '0px';
-          } else if (rect.bottom < vh) {
-            stickyEl.style.position = 'absolute';
-            stickyEl.style.top = `${rect.height - vh}px`;
-          } else {
-            stickyEl.style.position = 'fixed';
-            stickyEl.style.top = '0px';
-          }
-          const fadeIn = Math.min(1, p / 0.08);
-          stickyEl.style.opacity = String(fadeIn);
-        }
+    const readProgress = () => {
+      const { top, height } = section.getBoundingClientRect();
+      const distance = height - sticky.offsetHeight;
+      return distance > 0 ? Math.max(0, Math.min(1, -top / distance)) : 0;
+    };
+    const render = (progress) => {
+      sticky.style.opacity = String(Math.min(1, progress / 0.08));
+      title.style.transform = `translateX(-50%) scale(${1 - progress * 0.7})`;
+      title.style.opacity = String(Math.max(0, 1 - progress / 0.5));
+      video.style.width = `${46 + progress * 54}vw`;
+      video.style.height = `${34 + progress * 66}vh`;
+      video.style.transform = `translate(-50%, ${46 * (1 - progress)}vh)`;
+      video.style.borderRadius = `${21 * (1 - progress)}px`;
+    };
 
-        const titleScale = 1 - p * 0.7;
-        const titleOpacity = Math.max(0, 1 - p / 0.5);
-        titleEl.style.transform = `translateX(-50%) scale(${titleScale})`;
-        titleEl.style.opacity = String(titleOpacity);
+    let progress = readProgress();
+    render(progress);
 
-        const videoWidthVw = 46 + p * 54;
-        const videoHeightVh = 34 + p * 66;
-        const videoTopVh = 46 - p * 46;
-        const videoRadius = 21 - p * 21;
-        videoWrapEl.style.width = `${videoWidthVw}vw`;
-        videoWrapEl.style.height = `${videoHeightVh}vh`;
-        videoWrapEl.style.top = `${videoTopVh}vh`;
-        videoWrapEl.style.borderRadius = `${videoRadius}px`;
+    const animate = (time) => {
+      frame = null;
+      const target = readProgress();
+      const elapsed = previousTime === undefined ? 1000 / 60 : time - previousTime;
+      const next = progress + (target - progress) * (1 - Math.exp(-elapsed / 55));
+      const settled = reducedMotion.matches || Math.abs(target - next) < 0.0005;
+      const updated = settled ? target : next;
+      if (updated !== progress) {
+        progress = updated;
+        render(progress);
       }
-    } catch (e) {
-      /* no-op */
-    }
+      previousTime = settled ? undefined : time;
+      if (!settled) schedule();
+    };
+
+    const schedule = () => {
+      if (frame === null) frame = requestAnimationFrame(animate);
+    };
+
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', schedule);
+    reducedMotion.addEventListener('change', schedule);
+    return () => {
+      window.removeEventListener('scroll', schedule);
+      window.removeEventListener('resize', schedule);
+      reducedMotion.removeEventListener('change', schedule);
+      if (frame !== null) cancelAnimationFrame(frame);
+    };
   }, []);
 
   const updateVideoTypesProgress = useCallback(() => {
@@ -87,15 +108,6 @@ export default function HomePage({ goProjects, goServices, goAbout, goContact, s
   }, []);
 
   useEffect(() => {
-    const loop = () => {
-      updateShowreel();
-      rafRef.current = requestAnimationFrame(loop);
-    };
-    window.addEventListener('scroll', updateShowreel, { passive: true, capture: true });
-    document.addEventListener('scroll', updateShowreel, { passive: true, capture: true });
-    updateShowreel();
-    rafRef.current = requestAnimationFrame(loop);
-
     const row = rowRef.current;
     if (row) {
       row.addEventListener('scroll', updateVideoTypesProgress, { passive: true });
@@ -103,17 +115,14 @@ export default function HomePage({ goProjects, goServices, goAbout, goContact, s
     }
 
     return () => {
-      window.removeEventListener('scroll', updateShowreel, { capture: true });
-      document.removeEventListener('scroll', updateShowreel, { capture: true });
-      if (rafRef.current) cancelAnimationFrame(rafRef.current);
       if (row) row.removeEventListener('scroll', updateVideoTypesProgress);
     };
-  }, [updateShowreel, updateVideoTypesProgress]);
+  }, [updateVideoTypesProgress]);
 
   return (
-    <div>
+    <main className="tog-home-stack" ref={stackRef}>
       {/* Hero */}
-      <div style={{ position: 'relative', minHeight: '100vh', display: 'flex', alignItems: 'center', overflow: 'hidden' }}>
+      <div style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', overflow: 'hidden', background: COLORS.bg }}>
         <div style={{ position: 'absolute', inset: 0, zIndex: 0 }}>
           <img src={images.brand.hero} alt="TOG Pictures — dark studio portrait" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
           <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(180deg, rgba(21,15,15,0.75), rgba(21,15,15,0.9))' }} />
@@ -135,9 +144,9 @@ export default function HomePage({ goProjects, goServices, goAbout, goContact, s
           </div>
           <h1
             style={{
-              fontFamily: "'Playfair Display', serif",
-              fontStyle: 'italic',
-              fontWeight: 500,
+              fontFamily: "'Home Hero', 'Rubik', sans-serif",
+              fontStyle: 'normal',
+              fontWeight: 700,
               fontSize: 'clamp(2.6rem, 6vw, 5.2rem)',
               lineHeight: 1.08,
               margin: '0 0 28px',
@@ -154,18 +163,18 @@ export default function HomePage({ goProjects, goServices, goAbout, goContact, s
             corporate films to social content, crafted with expert storytelling.
           </p>
           <div style={{ display: 'flex', gap: 18, flexWrap: 'wrap' }}>
-            <PrimaryButton onClick={goProjects}>View Our Work</PrimaryButton>
-            <OutlineButton onClick={goContact}>Book a Shoot</OutlineButton>
+            <PrimaryButton className="tog-home-button-glow" onClick={goProjects}>View Our Work</PrimaryButton>
+            <OutlineButton className="tog-home-button-glow" onClick={goContact}>Book a Shoot</OutlineButton>
           </div>
         </div>
       </div>
 
-      {/* Showreel scroll-jack section */}
-      <div id="tog-showreel-section" ref={sectionRef} style={{ position: 'relative', height: '250vh', background: COLORS.bg }}>
+      {/* Scroll-driven showreel */}
+      <div id="tog-showreel-section" ref={sectionRef} style={{ height: '250vh', background: COLORS.bg }}>
         <div
           id="tog-showreel-sticky"
           ref={stickyRef}
-          style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100vh', overflow: 'hidden', background: COLORS.bg, zIndex: 50 }}
+          style={{ position: 'sticky', top: 0, width: '100%', height: '100vh', overflow: 'hidden', background: COLORS.bg, zIndex: 50, opacity: 0 }}
         >
           <div
             id="tog-showreel-title"
@@ -193,35 +202,25 @@ export default function HomePage({ goProjects, goServices, goAbout, goContact, s
             style={{
               position: 'absolute',
               left: '50%',
-              top: '46vh',
-              transform: 'translateX(-50%)',
+              top: 0,
+              transform: 'translate(-50%, 46vh)',
               width: '46vw',
               height: '34vh',
+              containerType: 'size',
               overflow: 'hidden',
               boxShadow: '0 30px 80px rgba(0,0,0,0.55)',
               background: '#000',
               borderRadius: 21,
-              willChange: 'width, height, top, border-radius',
               zIndex: 20,
             }}
           >
-            <div style={{ position: 'relative', width: '100%', height: '100%' }}>
-              <iframe
-                title="TOG Pictures showreel"
-                src={showreelSrc}
-                style={{
-                  position: 'absolute',
-                  inset: 0,
-                  width: '100%',
-                  height: '100%',
-                  border: 'none',
-                  display: 'block',
-                  pointerEvents: 'none',
-                }}
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                allowFullScreen
-              />
-            </div>
+            <iframe
+              title="TOG Pictures showreel"
+              src={showreelSrc}
+              className="tog-showreel-player"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowFullScreen
+            />
           </div>
         </div>
       </div>
@@ -486,11 +485,11 @@ export default function HomePage({ goProjects, goServices, goAbout, goContact, s
               Learn More About Us
             </OutlineButton>
           </Reveal>
-          <div style={{ position: 'relative' }}>
+          <div className="tog-about-glass-image">
             <img
               src={images.brand.aboutStudio}
               alt="Creative team working"
-              style={{ width: '100%', height: 420, objectFit: 'cover', borderRadius: 4 }}
+              style={{ height: 420 }}
             />
           </div>
         </div>
@@ -531,6 +530,6 @@ export default function HomePage({ goProjects, goServices, goAbout, goContact, s
           </div>
         </div>
       </div>
-    </div>
+    </main>
   );
 }
